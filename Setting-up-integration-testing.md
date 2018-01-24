@@ -14,7 +14,8 @@ A good reference is `spec/integration/create_pr.rb`.
 
 Example of `:location`:
 
-    let(:repository) { Geet::Git::Repository.new(ENV.fetch('GITHUB_API_TOKEN'), location: '/path/to/testrepo') }
+    let(:git_client) { Geet::Utils::GitClient.new(location: '/path/to/testrepo') }
+    let(:repository) { Geet::Git::Repository.new(git_client: git_client) }
 
 Stubbing:
 
